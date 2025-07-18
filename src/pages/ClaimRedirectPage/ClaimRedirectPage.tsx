@@ -22,7 +22,7 @@ import { InvalidPlotAlert } from "./components/InvalidPlotAlert";
 import { AlreadyBuiltAlert } from "./components/alreadyBuiltAlrt";
 import { WaitingConfirmation } from "./components/waitingConfirmation";
 
-import { IPlot } from "@/global";
+import { IEngineOptions, IPlot, IUnitUniqData } from "@/global";
 import { getContactUrlByUsername } from "@/lib/getContactUrlByUsername";
 import { IMatch } from "@/lib/getMatches";
 
@@ -63,9 +63,9 @@ const ClaimRedirectPage = () => {
   const engineOptions = useMemo(() => ({
     displayMode: "claim" as const,
     params,
-    claimNeighborPlotNumbers: [plot1_num, plot2_num] as [number, number],
+    displayedUnits: [{ type: "plot", num: plot1_num }, { type: "plot", num: plot2_num }] as IUnitUniqData[],
     isReferral: plot2?.ref_plot_num === plot1?.plot_num || plot2?.ref == plot1?.owner,
-  }), [params, plot1_num, plot2_num, plot2?.ref_plot_num, plot1?.plot_num, plot2?.ref, plot1?.owner]);
+  } as IEngineOptions), [params, plot1_num, plot2_num, plot2?.ref_plot_num, plot1?.plot_num, plot2?.ref, plot1?.owner]);
 
 
   if (loading || !loaded || !inited || lastPlotNum === null) {
